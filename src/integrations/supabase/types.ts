@@ -298,6 +298,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_dashboard_report: { Args: { report_range?: string }; Returns: Json }
       display_name_for: { Args: { user_uuid: string }; Returns: string }
       get_user_role: {
         Args: { user_uuid: string }
