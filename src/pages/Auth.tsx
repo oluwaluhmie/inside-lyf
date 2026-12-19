@@ -47,7 +47,7 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-secondary/5 flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <img 
@@ -55,7 +55,7 @@ export default function Auth() {
             alt="Insidelyf Logo" 
             className="h-12 w-auto mx-auto mb-4"
           />
-          <CardTitle className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <CardTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
             Welcome to Insidelyf
           </CardTitle>
           <CardDescription>
@@ -95,7 +95,7 @@ export default function Auth() {
                 </div>
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  className="w-full bg-gradient-to-r from-primary to-secondary text-white hover:from-primary/90 hover:to-secondary/90"
                   disabled={loading}
                 >
                   {loading ? "Signing In..." : "Sign In"}
@@ -140,7 +140,7 @@ export default function Auth() {
                 </div>
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                  className="w-full bg-gradient-to-r from-secondary to-primary text-white hover:from-secondary/90 hover:to-primary/90"
                   disabled={loading}
                 >
                   {loading ? "Creating Account..." : "Create Account"}

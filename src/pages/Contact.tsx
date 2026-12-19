@@ -61,7 +61,7 @@ const Contact = () => {
     }
   };
   return (
-    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40">
+    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-primary/5 via-background to-secondary/5">
       <Header />
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         <div className="text-center mb-8">
@@ -131,11 +131,11 @@ const Contact = () => {
           <div className="space-y-6">
             <div className="bg-white rounded-lg shadow-lg p-6">
               <div className="flex items-center mb-4">
-                <Mail className="w-6 h-6 text-blue-600 mr-3" />
+                <Mail className="w-6 h-6 text-primary mr-3" />
                 <h3 className="text-lg font-semibold">Email Support</h3>
               </div>
               <p className="text-gray-600 mb-2">For general inquiries and support:</p>
-              <p className="text-blue-600 font-medium">support@insidelyf.com</p>
+              <p className="text-primary font-medium">support@insidelyf.com</p>
             </div>
             
             <div className="bg-white rounded-lg shadow-lg p-6">
@@ -149,7 +149,7 @@ const Contact = () => {
             
             <div className="bg-white rounded-lg shadow-lg p-6">
               <div className="flex items-center mb-4">
-                <Clock className="w-6 h-6 text-purple-600 mr-3" />
+                <Clock className="w-6 h-6 text-secondary mr-3" />
                 <h3 className="text-lg font-semibold">Response Time</h3>
               </div>
               <p className="text-gray-600">We typically respond within 24-48 hours during business days.</p>
@@ -165,7 +165,7 @@ const Contact = () => {
           </div>
         </div>
         
-        <div className="mt-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-8 text-white text-center">
+        <div className="mt-12 bg-gradient-to-r from-primary to-secondary rounded-lg p-8 text-white text-center">
           <h2 className="text-2xl font-bold mb-4">Need Immediate Help?</h2>
           <p className="mb-6">If you're experiencing a mental health crisis or need emergency support, please visit our Safety Resources page for comprehensive emergency contacts and crisis support information.</p>
           <Link to="/safety">
