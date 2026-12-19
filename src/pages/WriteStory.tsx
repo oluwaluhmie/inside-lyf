@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -11,6 +12,21 @@ import { Switch } from "../components/ui/switch";
 import { Label } from "../components/ui/label";
 import { ArrowLeft, Upload, X, Image as ImageIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { MEDIA_BUCKET, STORY_LIMITS, validateStory, type StoryMedia } from "@/lib/stories";
+
+const DRAFT_KEY = "insidelyf-story-draft";
+
+type Draft = { title: string; content: string; isAnonymous: boolean; tone: string };
+
+function loadDraft(): Partial<Draft> {
+  try {
+    return JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
 
 const TONE_OPTIONS = [
   { value: "happy", label: "Happy", emoji: "😊" },
@@ -24,16 +40,92 @@ export default function WriteStory() {
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [isAnonymous, setIsAnonymous] = useState(false);
-  const [selectedTone, setSelectedTone] = useState<string>("reflective");
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [draft] = useState(loadDraft);
+
+  const [title, setTitle] = useState(draft.title ?? "");
+  const [content, setContent] = useState(draft.content ?? "");
+  const [isAnonymous, setIsAnonymous] = useState(draft.isAnonymous ?? false);
+  const [selectedTone, setSelectedTone] = useState<string>(draft.tone ?? "reflective");
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
+
+  // Keep the words safe while someone goes off to sign in.
+  useEffect(() => {
+    sessionStorage.setItem(
+      DRAFT_KEY,
+      JSON.stringify({ title, content, isAnonymous, tone: selectedTone } satisfies Draft),
+    );
+  }, [title, content, isAnonymous, selectedTone]);
+
+  const publish = useMutation({
+    mutationFn: async () => {
+      if (!user) throw new Error("Please sign in to publish your story.");
+      const media: StoryMedia[] = [];
+      try {
+        for (const file of uploadedFiles) {
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-80);
+          const path = `${user.id}/${crypto.randomUUID()}-${safeName}`;
+          const { error } = await supabase.storage
+            .from(MEDIA_BUCKET)
+            .upload(path, file, { contentType: file.type });
+          if (error) throw error;
+          media.push({ path, type: file.type, name: file.name });
+        }
+        const { data, error } = await supabase
+          .from("posts")
+          .insert({
+            user_id: user.id,
+            title: title.trim(),
+            content: content.trim(),
+            tone: selectedTone,
+            is_anonymous: isAnonymous,
+            media,
+          })
+          .select("id")
+          .single();
+        if (error) throw error;
+        return data.id;
+      } catch (error) {
+        if (media.length > 0) {
+          await supabase.storage.from(MEDIA_BUCKET).remove(media.map((m) => m.path));
+        }
+        throw error;
+      }
+    },
+    onSuccess: (id) => {
+      sessionStorage.removeItem(DRAFT_KEY);
+      queryClient.invalidateQueries({ queryKey: ["stories"] });
+      toast({
+        title: "Story Published!",
+        description: "Your story has been shared with the community.",
+      });
+      navigate(`/story/${id}`);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "We couldn't publish your story",
+        description: error.message || "Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
     
-    if (uploadedFiles.length + files.length > 3) {
+    event.target.value = "";
+
+    if (files.some((file) => file.size > STORY_LIMITS.fileBytes)) {
+      toast({
+        title: "File too large",
+        description: "Each file can be up to 20 MB.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (uploadedFiles.length + files.length > STORY_LIMITS.files) {
       toast({
         title: "Too many files",
         description: "You can upload up to 3 files per story.",
@@ -50,30 +142,22 @@ export default function WriteStory() {
   };
 
   const handlePublish = () => {
-    if (!title.trim() || !content.trim()) {
-      toast({
-        title: "Missing information",
-        description: "Please add a title and content for your story.",
-        variant: "destructive",
-      });
+    const problem = validateStory(title, content, uploadedFiles);
+    if (problem) {
+      toast({ title: "Missing information", description: problem, variant: "destructive" });
       return;
     }
 
-    // Here you would submit to backend
-    console.log({
-      title,
-      content,
-      isAnonymous,
-      tone: selectedTone,
-      files: uploadedFiles,
-    });
+    if (!user) {
+      toast({
+        title: "Sign in to publish",
+        description: "Your draft is saved here. Sign in, then come back to publish it.",
+      });
+      navigate("/auth");
+      return;
+    }
 
-    toast({
-      title: "Story Published!",
-      description: "Your story has been shared with the community.",
-    });
-
-    navigate("/stories");
+    publish.mutate();
   };
 
   return (
@@ -108,6 +192,7 @@ export default function WriteStory() {
                 placeholder="Give your story a meaningful title..."
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
+                maxLength={STORY_LIMITS.title}
                 className="text-xl font-serif h-14"
               />
             </div>
@@ -123,6 +208,7 @@ export default function WriteStory() {
                 placeholder="Start writing your story here... Share your experiences, emotions, and lessons learned."
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
+                maxLength={STORY_LIMITS.content}
                 className="min-h-[400px] text-lg leading-relaxed resize-none"
               />
               <p className="text-sm text-muted-foreground mt-2">
@@ -222,13 +308,16 @@ export default function WriteStory() {
             <div className="bg-primary text-primary-foreground rounded-3xl shadow-md p-6 text-center">
               <Button
                 onClick={handlePublish}
+                disabled={publish.isPending}
                 size="lg"
                 className="w-full bg-card text-primary hover:bg-card/90 mb-3"
               >
-                Publish My Story
+                {publish.isPending ? "Publishing..." : "Publish My Story"}
               </Button>
               <p className="text-sm opacity-90">
-                You're about to touch someone's life.
+                {user
+                  ? "You're about to touch someone's life."
+                  : "You'll be asked to sign in before publishing. Your draft is kept."}
               </p>
             </div>
           </div>

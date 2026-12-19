@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       comments: {
         Row: {
+          author_name: string | null
           content: string
           created_at: string | null
           id: string
@@ -26,6 +27,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          author_name?: string | null
           content: string
           created_at?: string | null
           id?: string
@@ -35,6 +37,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          author_name?: string | null
           content?: string
           created_at?: string | null
           id?: string
@@ -184,38 +187,50 @@ export type Database = {
       }
       posts: {
         Row: {
+          author_name: string | null
           community_id: string | null
           content: string
           created_at: string | null
           id: string
+          is_anonymous: boolean
           like_count: number | null
+          media: NonNullable<Json>
           status: string | null
           title: string
+          tone: string | null
           updated_at: string | null
           user_id: string
           view_count: number | null
         }
         ComputedFields: never
         Insert: {
+          author_name?: string | null
           community_id?: string | null
           content: string
           created_at?: string | null
           id?: string
+          is_anonymous?: boolean
           like_count?: number | null
+          media?: NonNullable<Json>
           status?: string | null
           title: string
+          tone?: string | null
           updated_at?: string | null
           user_id: string
           view_count?: number | null
         }
         Update: {
+          author_name?: string | null
           community_id?: string | null
           content?: string
           created_at?: string | null
           id?: string
+          is_anonymous?: boolean
           like_count?: number | null
+          media?: NonNullable<Json>
           status?: string | null
           title?: string
+          tone?: string | null
           updated_at?: string | null
           user_id?: string
           view_count?: number | null
@@ -283,6 +298,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      display_name_for: { Args: { user_uuid: string }; Returns: string }
       get_user_role: {
         Args: { user_uuid: string }
         Returns: Database["public"]["Enums"]["user_role"]
