@@ -117,20 +117,20 @@ export default function Newsletter() {
 
   if (isSubscribed) {
     return (
-      <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40">
+      <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-background via-primary/5 to-secondary/5">
         <Header />
         
         <main className="flex-1 flex items-center justify-center max-w-4xl w-full mx-auto px-4 sm:px-6 py-12">
-          <Card className="w-full max-w-2xl text-center border-none bg-white/80 backdrop-blur-sm shadow-lg">
+          <Card className="w-full max-w-2xl text-center border-none bg-card/80 backdrop-blur-sm shadow-lg">
             <CardContent className="py-12">
-              <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-6" />
-              <h1 className="text-3xl font-bold mb-4 text-slate-800">Welcome to the Family!</h1>
-              <p className="text-lg text-slate-600 mb-8">
+              <CheckCircle className="w-16 h-16 text-green-400 mx-auto mb-6" />
+              <h1 className="text-3xl font-bold mb-4 text-foreground">Welcome to the Family!</h1>
+              <p className="text-lg text-muted-foreground mb-8">
                 Thank you for subscribing to our newsletter. You'll receive your first email soon with exclusive stories and community updates.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/community">
-                  <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                  <Button size="lg" className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90">
                     Explore Community
                   </Button>
                 </Link>
@@ -150,7 +150,7 @@ export default function Newsletter() {
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40">
+    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-background via-primary/5 to-secondary/5">
       <Header />
       
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -165,13 +165,13 @@ export default function Newsletter() {
 
         {/* Hero Section */}
         <section className="text-center mb-12">
-          <div className="inline-flex items-center justify-center p-3 bg-blue-100 rounded-full mb-6">
-            <Mail className="w-8 h-8 text-blue-600" />
+          <div className="inline-flex items-center justify-center p-3 bg-primary/15 rounded-full mb-6">
+            <Mail className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-secondary bg-clip-text text-transparent">
             Stay Connected
           </h1>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
             Join our community newsletter and be part of a movement that celebrates authentic stories, 
             genuine connections, and the power of shared experiences.
           </p>
@@ -179,7 +179,7 @@ export default function Newsletter() {
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Newsletter Form */}
-          <Card className="border-none bg-white/80 backdrop-blur-sm shadow-lg">
+          <Card className="border-none bg-card/80 backdrop-blur-sm shadow-lg">
             <CardHeader className="text-center">
               <CardTitle className="text-2xl">Subscribe to Our Newsletter</CardTitle>
               <CardDescription className="text-base">
@@ -200,13 +200,13 @@ export default function Newsletter() {
                       setError(null);
                     }}
                     required
-                    className="bg-white"
+                    className="bg-card"
                     disabled={isLoading}
                   />
                 </div>
 
                 {error && (
-                  <div className="flex items-center gap-2 text-red-600 text-sm">
+                  <div className="flex items-center gap-2 text-red-400 text-sm">
                     <AlertCircle className="w-4 h-4" />
                     {error}
                   </div>
@@ -214,14 +214,14 @@ export default function Newsletter() {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3"
+                  className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold py-3"
                   disabled={isLoading || !email.trim()}
                 >
                   {isLoading ? "Subscribing..." : "Subscribe to Newsletter"}
                 </Button>
               </form>
 
-              <p className="text-sm text-slate-500 mt-4 text-center">
+              <p className="text-sm text-muted-foreground mt-4 text-center">
                 By subscribing, you agree to receive our weekly newsletter. You can unsubscribe at any time.
               </p>
             </CardContent>
@@ -229,20 +229,20 @@ export default function Newsletter() {
 
           {/* Benefits */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-slate-800 mb-6">What You'll Get</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-6">What You'll Get</h2>
             
             {NEWSLETTER_BENEFITS.map((benefit, index) => {
               const IconComponent = benefit.icon;
               return (
-                <Card key={index} className="border-none bg-white/60 backdrop-blur-sm">
+                <Card key={index} className="border-none bg-card/60 backdrop-blur-sm">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-xl bg-blue-100 flex-shrink-0">
-                        <IconComponent className="w-6 h-6 text-blue-600" />
+                      <div className="p-3 rounded-xl bg-primary/15 flex-shrink-0">
+                        <IconComponent className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-slate-800 mb-2">{benefit.title}</h3>
-                        <p className="text-slate-600">{benefit.description}</p>
+                        <h3 className="font-semibold text-foreground mb-2">{benefit.title}</h3>
+                        <p className="text-muted-foreground">{benefit.description}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -254,24 +254,24 @@ export default function Newsletter() {
 
         {/* Community Stats */}
         <section className="mt-16 text-center">
-          <Card className="border-none bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+          <Card className="border-none bg-gradient-to-r from-primary to-secondary text-white">
             <CardContent className="py-12">
               <h2 className="text-3xl font-bold mb-4">Join 25,000+ Subscribers</h2>
-              <p className="text-xl mb-8 text-blue-100">
+              <p className="text-xl mb-8 text-white/80">
                 Be part of our growing community of storytellers and changemakers
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
                 <div>
                   <div className="text-3xl font-bold mb-2">25K+</div>
-                  <div className="text-blue-100">Newsletter Subscribers</div>
+                  <div className="text-white/80">Newsletter Subscribers</div>
                 </div>
                 <div>
                   <div className="text-3xl font-bold mb-2">50K+</div>
-                  <div className="text-blue-100">Stories Shared</div>
+                  <div className="text-white/80">Stories Shared</div>
                 </div>
                 <div>
                   <div className="text-3xl font-bold mb-2">98%</div>
-                  <div className="text-blue-100">Satisfaction Rate</div>
+                  <div className="text-white/80">Satisfaction Rate</div>
                 </div>
               </div>
             </CardContent>

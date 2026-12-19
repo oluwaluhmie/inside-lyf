@@ -78,20 +78,20 @@ export default function Signup() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40">
+      <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-background via-primary/5 to-secondary/5">
         <Header />
         
         <main className="flex-1 flex items-center justify-center max-w-4xl w-full mx-auto px-4 sm:px-6 py-12">
-          <Card className="w-full max-w-2xl text-center border-none bg-white/80 backdrop-blur-sm shadow-lg">
+          <Card className="w-full max-w-2xl text-center border-none bg-card/80 backdrop-blur-sm shadow-lg">
             <CardContent className="py-12">
-              <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-6" />
-              <h1 className="text-3xl font-bold mb-4 text-slate-800">Welcome to Insidelyf!</h1>
-              <p className="text-lg text-slate-600 mb-8">
+              <CheckCircle className="w-16 h-16 text-green-400 mx-auto mb-6" />
+              <h1 className="text-3xl font-bold mb-4 text-foreground">Welcome to Insidelyf!</h1>
+              <p className="text-lg text-muted-foreground mb-8">
                 Your account has been created successfully. Check your email for a verification link to complete your registration.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/community">
-                  <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                  <Button size="lg" className="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90">
                     Explore Community
                   </Button>
                 </Link>
@@ -111,7 +111,7 @@ export default function Signup() {
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40">
+    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-background via-primary/5 to-secondary/5">
       <Header />
       
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -126,13 +126,13 @@ export default function Signup() {
 
         {/* Hero Section */}
         <section className="text-center mb-12">
-          <div className="inline-flex items-center justify-center p-3 bg-purple-100 rounded-full mb-6">
-            <Users className="w-8 h-8 text-purple-600" />
+          <div className="inline-flex items-center justify-center p-3 bg-secondary/15 rounded-full mb-6">
+            <Users className="w-8 h-8 text-secondary" />
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-secondary bg-clip-text text-transparent">
             Join Our Community
           </h1>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
             Become part of a supportive community where your story matters, your voice is heard, 
             and healing happens together.
           </p>
@@ -140,7 +140,7 @@ export default function Signup() {
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Signup Form */}
-          <Card className="border-none bg-white/80 backdrop-blur-sm shadow-lg">
+          <Card className="border-none bg-card/80 backdrop-blur-sm shadow-lg">
             <CardHeader className="text-center">
               <CardTitle className="text-2xl">Create Your Account</CardTitle>
               <CardDescription className="text-base">
@@ -152,7 +152,7 @@ export default function Signup() {
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name</Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <User className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                     <Input
                       id="name"
                       name="name"
@@ -161,7 +161,7 @@ export default function Signup() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="bg-white pl-10"
+                      className="bg-card pl-10"
                     />
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export default function Signup() {
                 <div className="space-y-2">
                   <Label htmlFor="email">Email Address</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                     <Input
                       id="email"
                       name="email"
@@ -178,7 +178,7 @@ export default function Signup() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="bg-white pl-10"
+                      className="bg-card pl-10"
                     />
                   </div>
                 </div>
@@ -186,7 +186,7 @@ export default function Signup() {
                 <div className="space-y-2">
                   <Label htmlFor="password">Password</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                     <Input
                       id="password"
                       name="password"
@@ -195,7 +195,7 @@ export default function Signup() {
                       value={formData.password}
                       onChange={handleChange}
                       required
-                      className="bg-white pl-10"
+                      className="bg-card pl-10"
                     />
                   </div>
                 </div>
@@ -203,7 +203,7 @@ export default function Signup() {
                 <div className="space-y-2">
                   <Label htmlFor="confirmPassword">Confirm Password</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                     <Input
                       id="confirmPassword"
                       name="confirmPassword"
@@ -212,28 +212,28 @@ export default function Signup() {
                       value={formData.confirmPassword}
                       onChange={handleChange}
                       required
-                      className="bg-white pl-10"
+                      className="bg-card pl-10"
                     />
                   </div>
                 </div>
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3"
+                  className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold py-3"
                   disabled={isLoading}
                 >
                   {isLoading ? "Creating Account..." : "Join Community"}
                 </Button>
               </form>
 
-              <p className="text-sm text-slate-500 mt-4 text-center">
+              <p className="text-sm text-muted-foreground mt-4 text-center">
                 By joining, you agree to our Terms of Service and Privacy Policy.
               </p>
 
               <div className="mt-6 text-center">
-                <p className="text-slate-600">
+                <p className="text-muted-foreground">
                   Already have an account?{" "}
-                  <Link to="/signin" className="text-blue-600 hover:text-blue-700 font-medium">
+                  <Link to="/signin" className="text-primary hover:text-primary font-medium">
                     Sign in here
                   </Link>
                 </p>
@@ -243,20 +243,20 @@ export default function Signup() {
 
           {/* Community Benefits */}
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-slate-800 mb-6">Why Join Our Community?</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-6">Why Join Our Community?</h2>
             
             {COMMUNITY_BENEFITS.map((benefit, index) => {
               const IconComponent = benefit.icon;
               return (
-                <Card key={index} className="border-none bg-white/60 backdrop-blur-sm">
+                <Card key={index} className="border-none bg-card/60 backdrop-blur-sm">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-xl bg-purple-100 flex-shrink-0">
-                        <IconComponent className="w-6 h-6 text-purple-600" />
+                      <div className="p-3 rounded-xl bg-secondary/15 flex-shrink-0">
+                        <IconComponent className="w-6 h-6 text-secondary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-slate-800 mb-2">{benefit.title}</h3>
-                        <p className="text-slate-600">{benefit.description}</p>
+                        <h3 className="font-semibold text-foreground mb-2">{benefit.title}</h3>
+                        <p className="text-muted-foreground">{benefit.description}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -265,17 +265,17 @@ export default function Signup() {
             })}
 
             {/* Community Stats */}
-            <Card className="border-none bg-gradient-to-r from-purple-600 to-blue-600 text-white mt-8">
+            <Card className="border-none bg-gradient-to-r from-secondary to-primary text-white mt-8">
               <CardContent className="p-6 text-center">
                 <h3 className="text-xl font-bold mb-4">Join 25,000+ Members</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <div className="text-2xl font-bold">150+</div>
-                    <div className="text-purple-100 text-sm">Support Groups</div>
+                    <div className="text-white/80 text-sm">Support Groups</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold">98%</div>
-                    <div className="text-purple-100 text-sm">Feel More Connected</div>
+                    <div className="text-white/80 text-sm">Feel More Connected</div>
                   </div>
                 </div>
               </CardContent>

@@ -6,85 +6,54 @@
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
 
 @layer base {
-  :root {
-    /* Custom Color Palette */
-    --background: 0 0% 98%; /* Light gray background */
-    --foreground: 0 0% 20%; /* #333333 Dark Gray */
+  :root, .dark {
+    color-scheme: dark;
 
-    --card: 0 0% 100%; /* Pure White */
-    --card-foreground: 0 0% 20%;
+    /* InsideLyf dark palette */
+    --background: 150 14% 5%;
+    --foreground: 120 10% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 20%;
+    --card: 150 9% 8.5%;
+    --card-foreground: 120 10% 96%;
+
+    --popover: 150 9% 9%;
+    --popover-foreground: 120 10% 96%;
 
     --primary: 106 40% 50%; /* #61B34F Green */
     --primary-foreground: 0 0% 100%;
+    --primary-glow: 106 55% 62%;
 
-    --secondary: 358 70% 40%; /* #AE1F23 Red */
+    --secondary: 358 68% 52%; /* Brand red, lifted for dark surfaces */
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 150 7% 13%;
+    --muted-foreground: 140 5% 66%;
 
-    --accent: 106 40% 50%; /* #61B34F Green */
+    --accent: 106 40% 50%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 359 97% 19%; /* #630007 Dark Red */
+    --destructive: 0 68% 46%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
+    --border: 150 7% 16%;
+    --input: 150 7% 18%;
     --ring: 106 40% 50%;
 
-    --radius: 1.25rem; /* 20px rounded corners */
+    --radius: 1.25rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 0 0% 20%;
-    --sidebar-primary: 106 40% 50%; /* Green */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-brand: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --shadow-elegant: 0 20px 50px -20px hsl(0 0% 0% / 0.7);
+    --shadow-glow: 0 0 40px -10px hsl(var(--primary) / 0.45);
+
+    --sidebar-background: 150 12% 6%;
+    --sidebar-foreground: 120 10% 96%;
+    --sidebar-primary: 106 40% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 96%;
-    --sidebar-accent-foreground: 0 0% 20%;
-    --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 106 40% 50%; /* Green */
-  }
-
-  .dark {
-    --background: 0 0% 12%; /* Dark gray background */
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 15%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 15%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 106 40% 55%; /* Brighter green for dark mode */
-    --primary-foreground: 0 0% 10%;
-
-    --secondary: 358 70% 45%; /* Brighter red for dark mode */
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 65%;
-
-    --accent: 106 40% 55%; /* Brighter green */
-    --accent-foreground: 0 0% 10%;
-
-    --destructive: 359 97% 25%; /* Dark red for errors */
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 106 40% 55%;
-    
-    --sidebar-background: 0 0% 10%;
-    --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 106 40% 55%; /* Green */
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 16%;
-    --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 0 0% 16%;
-    --sidebar-ring: 106 40% 55%; /* Green */
+    --sidebar-accent: 150 7% 13%;
+    --sidebar-accent-foreground: 120 10% 96%;
+    --sidebar-border: 150 7% 16%;
+    --sidebar-ring: 106 40% 50%;
   }
 }
 
@@ -94,10 +63,28 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
     font-size: 16px;
     line-height: 1.6;
+    background-image:
+      radial-gradient(60rem 32rem at 15% -10%, hsl(var(--primary) / 0.10), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, hsl(var(--secondary) / 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
   }
   
   /* Typography System */
@@ -153,7 +140,7 @@
   
   /* Card rise animation */
   .card-rise {
-    @apply transition-all duration-400 hover:-translate-y-1 hover:shadow-xl;
+    @apply transition-all duration-400 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10;
   }
   
   /* Button bloom effect */

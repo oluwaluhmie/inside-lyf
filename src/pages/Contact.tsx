@@ -65,17 +65,17 @@ const Contact = () => {
       <Header />
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold mb-4 text-gray-900">Contact Us</h1>
-          <p className="text-lg text-gray-600">We're here to help. Reach out to us with any questions or concerns.</p>
+          <h1 className="text-3xl font-bold mb-4 text-foreground">Contact Us</h1>
+          <p className="text-lg text-muted-foreground">We're here to help. Reach out to us with any questions or concerns.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-white rounded-lg shadow-lg p-8">
-            <h2 className="text-2xl font-bold mb-6 text-gray-900">Get in Touch</h2>
+          <div className="bg-card rounded-lg shadow-lg p-8">
+            <h2 className="text-2xl font-bold mb-6 text-foreground">Get in Touch</h2>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1">Name</label>
                 <Input 
                   id="name" 
                   type="text" 
@@ -87,7 +87,7 @@ const Contact = () => {
               </div>
               
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1">Email</label>
                 <Input 
                   id="email" 
                   type="email" 
@@ -99,7 +99,7 @@ const Contact = () => {
               </div>
               
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-1">Subject</label>
                 <Input 
                   id="subject" 
                   type="text" 
@@ -111,7 +111,7 @@ const Contact = () => {
               </div>
               
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1">Message</label>
                 <Textarea 
                   id="message" 
                   placeholder="Tell us how we can help you..."
@@ -129,38 +129,38 @@ const Contact = () => {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-white rounded-lg shadow-lg p-6">
+            <div className="bg-card rounded-lg shadow-lg p-6">
               <div className="flex items-center mb-4">
                 <Mail className="w-6 h-6 text-primary mr-3" />
                 <h3 className="text-lg font-semibold">Email Support</h3>
               </div>
-              <p className="text-gray-600 mb-2">For general inquiries and support:</p>
+              <p className="text-muted-foreground mb-2">For general inquiries and support:</p>
               <p className="text-primary font-medium">support@insidelyf.com</p>
             </div>
             
-            <div className="bg-white rounded-lg shadow-lg p-6">
+            <div className="bg-card rounded-lg shadow-lg p-6">
               <div className="flex items-center mb-4">
-                <MessageSquare className="w-6 h-6 text-green-600 mr-3" />
+                <MessageSquare className="w-6 h-6 text-green-400 mr-3" />
                 <h3 className="text-lg font-semibold">Community Support</h3>
               </div>
-              <p className="text-gray-600 mb-2">Questions about community guidelines:</p>
-              <p className="text-green-600 font-medium">community@insidelyf.com</p>
+              <p className="text-muted-foreground mb-2">Questions about community guidelines:</p>
+              <p className="text-green-400 font-medium">community@insidelyf.com</p>
             </div>
             
-            <div className="bg-white rounded-lg shadow-lg p-6">
+            <div className="bg-card rounded-lg shadow-lg p-6">
               <div className="flex items-center mb-4">
                 <Clock className="w-6 h-6 text-secondary mr-3" />
                 <h3 className="text-lg font-semibold">Response Time</h3>
               </div>
-              <p className="text-gray-600">We typically respond within 24-48 hours during business days.</p>
+              <p className="text-muted-foreground">We typically respond within 24-48 hours during business days.</p>
             </div>
             
-            <div className="bg-white rounded-lg shadow-lg p-6">
+            <div className="bg-card rounded-lg shadow-lg p-6">
               <div className="flex items-center mb-4">
-                <MapPin className="w-6 h-6 text-red-600 mr-3" />
+                <MapPin className="w-6 h-6 text-red-400 mr-3" />
                 <h3 className="text-lg font-semibold">Our Mission</h3>
               </div>
-              <p className="text-gray-600">Creating safe spaces for healing and connection across communities worldwide.</p>
+              <p className="text-muted-foreground">Creating safe spaces for healing and connection across communities worldwide.</p>
             </div>
           </div>
         </div>

@@ -17,17 +17,17 @@ interface DatabaseManagementProps {
 export default function DatabaseManagement({ userRole = 'admin' }: DatabaseManagementProps) {
   if (userRole === 'moderator') {
     return (
-      <div className="bg-white rounded-xl border p-6 pb-8">
+      <div className="bg-card rounded-xl border p-6 pb-8">
         <div className="flex items-center gap-2 mb-6">
           <Database className="w-5 h-5" />
           <h3 className="text-lg font-semibold">Database Overview</h3>
         </div>
         <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className="p-4 bg-gray-50 rounded-lg">
+          <div className="p-4 bg-muted/50 rounded-lg">
             <p className="text-sm text-muted-foreground">Total Records</p>
             <p className="text-xl font-bold">{MOCK_DB_STATS.totalRecords.toLocaleString()}</p>
           </div>
-          <div className="p-4 bg-gray-50 rounded-lg">
+          <div className="p-4 bg-muted/50 rounded-lg">
             <p className="text-sm text-muted-foreground">Storage Used</p>
             <p className="text-xl font-bold">{MOCK_DB_STATS.storageUsed}</p>
           </div>
@@ -40,7 +40,7 @@ export default function DatabaseManagement({ userRole = 'admin' }: DatabaseManag
   }
 
   return (
-    <div className="bg-white rounded-xl border">
+    <div className="bg-card rounded-xl border">
       <div className="p-6 pb-8 border-b">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -66,19 +66,19 @@ export default function DatabaseManagement({ userRole = 'admin' }: DatabaseManag
       
       <div className="p-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-          <div className="p-4 bg-blue-50 rounded-lg">
+          <div className="p-4 bg-primary/10 rounded-lg">
             <p className="text-sm text-muted-foreground">Total Records</p>
             <p className="text-xl font-bold">{MOCK_DB_STATS.totalRecords.toLocaleString()}</p>
           </div>
-          <div className="p-4 bg-green-50 rounded-lg">
+          <div className="p-4 bg-green-500/10 rounded-lg">
             <p className="text-sm text-muted-foreground">Storage Used</p>
             <p className="text-xl font-bold">{MOCK_DB_STATS.storageUsed}</p>
           </div>
-          <div className="p-4 bg-orange-50 rounded-lg">
+          <div className="p-4 bg-orange-500/10 rounded-lg">
             <p className="text-sm text-muted-foreground">Last Backup</p>
             <p className="text-sm font-medium">{MOCK_DB_STATS.lastBackup}</p>
           </div>
-          <div className="p-4 bg-purple-50 rounded-lg">
+          <div className="p-4 bg-secondary/10 rounded-lg">
             <p className="text-sm text-muted-foreground">Active Connections</p>
             <p className="text-xl font-bold">{MOCK_DB_STATS.activeConnections}</p>
           </div>

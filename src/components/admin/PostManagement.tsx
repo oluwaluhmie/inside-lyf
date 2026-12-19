@@ -20,9 +20,9 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-yellow-100 text-yellow-800",
-  published: "bg-green-100 text-green-800",
-  rejected: "bg-red-100 text-red-800",
+  pending: "bg-yellow-500/15 text-yellow-400",
+  published: "bg-green-500/15 text-green-400",
+  rejected: "bg-red-500/15 text-red-400",
 };
 
 // Stories waiting for a decision come first.
@@ -77,7 +77,7 @@ export default function PostManagement(_props: PostManagementProps) {
   const pendingCount = posts.filter((post) => post.status === "pending").length;
 
   return (
-    <div className="bg-white rounded-xl border">
+    <div className="bg-card rounded-xl border">
       <div className="p-6 pb-8 border-b">
         <h3 className="text-lg font-semibold mb-2">Post Management</h3>
         <p className="text-sm text-muted-foreground">
@@ -111,7 +111,7 @@ export default function PostManagement(_props: PostManagementProps) {
                   <TableCell>{authorLabel(post.author_name, post.is_anonymous)}</TableCell>
                   <TableCell>{formatStoryDate(post.created_at)}</TableCell>
                   <TableCell>
-                    <span className={`px-2 py-1 rounded-full text-xs ${STATUS_STYLES[status] ?? "bg-orange-100 text-orange-800"}`}>
+                    <span className={`px-2 py-1 rounded-full text-xs ${STATUS_STYLES[status] ?? "bg-orange-500/15 text-orange-400"}`}>
                       {STATUS_LABELS[status] ?? status}
                     </span>
                   </TableCell>
@@ -129,7 +129,7 @@ export default function PostManagement(_props: PostManagementProps) {
                           aria-label={`Approve ${post.title}`}
                           disabled={setStatus.isPending}
                           onClick={() => setStatus.mutate({ id: post.id, status: "published" })}
-                          className="text-green-600 hover:text-green-700"
+                          className="text-green-400 hover:text-green-700"
                         >
                           <CheckCircle className="w-4 h-4" />
                         </Button>
@@ -141,7 +141,7 @@ export default function PostManagement(_props: PostManagementProps) {
                           aria-label={`Reject ${post.title}`}
                           disabled={setStatus.isPending}
                           onClick={() => setStatus.mutate({ id: post.id, status: "rejected" })}
-                          className="text-red-600 hover:text-red-700"
+                          className="text-red-400 hover:text-red-700"
                         >
                           <XCircle className="w-4 h-4" />
                         </Button>

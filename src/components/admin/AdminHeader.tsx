@@ -38,7 +38,7 @@ export default function AdminHeader({ userRole = 'super_admin', roleLabel }: Adm
         </div>
       </DialogContent>
     </Dialog>
-    <header className="border-b bg-slate-900 px-4 sm:px-6 py-4">
+    <header className="border-b border-border bg-card px-4 sm:px-6 py-4">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
         <div className="flex items-center gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3">
@@ -51,14 +51,14 @@ export default function AdminHeader({ userRole = 'super_admin', roleLabel }: Adm
             </Link>
             <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-white">Admin Dashboard</h1>
           </div>
-          <Badge variant={userRole === 'super_admin' ? 'default' : 'secondary'} className="bg-blue-100 text-blue-800 text-xs sm:text-sm">
+          <Badge variant={userRole === 'super_admin' ? 'default' : 'secondary'} className="bg-primary/15 text-primary text-xs sm:text-sm">
             {displayRoleLabel}
           </Badge>
         </div>
         <Button 
           variant="outline" 
           size="icon"
-          className="border-blue-400 text-blue-400 hover:bg-blue-50"
+          className="border-primary text-primary hover:bg-primary/10"
           onClick={() => setSettingsOpen(true)}
         >
           <Settings className="w-4 h-4" />

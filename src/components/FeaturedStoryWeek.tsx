@@ -15,7 +15,7 @@ const FEATURED_STORY_OF_WEEK = {
 
 export default function FeaturedStoryWeek() {
   return (
-    <div className="bg-gradient-to-r from-green-50 via-emerald-50 to-teal-50 rounded-2xl p-8 border border-green-200">
+    <div className="bg-gradient-to-r from-green-500/10 via-emerald-500/10 to-teal-500/10 rounded-2xl p-8 border border-green-500/30">
       <div className="flex items-center gap-2 mb-4">
         <Star className="w-5 h-5 text-yellow-500 fill-current" />
         <span className="text-sm font-semibold text-primary uppercase tracking-wide">Featured Story of the Week</span>
@@ -23,7 +23,7 @@ export default function FeaturedStoryWeek() {
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
         <div>
-          <div className="flex items-center gap-2 mb-2 text-sm text-slate-600">
+          <div className="flex items-center gap-2 mb-2 text-sm text-muted-foreground">
             <span className="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs font-medium">
               {FEATURED_STORY_OF_WEEK.category}
             </span>
@@ -31,13 +31,13 @@ export default function FeaturedStoryWeek() {
             <span>{FEATURED_STORY_OF_WEEK.readTime}</span>
           </div>
           
-          <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 mb-3">
+          <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-3">
             {FEATURED_STORY_OF_WEEK.title}
           </h2>
           
-          <p className="text-slate-600 mb-2 text-sm">by {FEATURED_STORY_OF_WEEK.author}</p>
+          <p className="text-muted-foreground mb-2 text-sm">by {FEATURED_STORY_OF_WEEK.author}</p>
           
-          <p className="text-slate-700 mb-6 leading-relaxed">
+          <p className="text-foreground mb-6 leading-relaxed">
             {FEATURED_STORY_OF_WEEK.excerpt}
           </p>
           

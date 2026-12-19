@@ -9,8 +9,8 @@ const COMMUNITY_THREADS = [
     title: "Football Banter",
     description: "Match discussions, transfer gossip, and legendary banter with fellow fans",
     icon: Gamepad2,
-    color: "bg-emerald-50 border-emerald-200 hover:bg-emerald-100",
-    iconColor: "text-emerald-600",
+    color: "bg-emerald-500/10 border-emerald-500/30 hover:bg-emerald-500/15",
+    iconColor: "text-emerald-400",
     members: "4.5k",
     whatsappLink: "https://chat.whatsapp.com/football-banter-group"
   },
@@ -19,8 +19,8 @@ const COMMUNITY_THREADS = [
     title: "Parenting",
     description: "Navigate the beautiful chaos of raising children, share wins and struggles",
     icon: Baby,
-    color: "bg-pink-50 border-pink-200 hover:bg-pink-100",
-    iconColor: "text-pink-600",
+    color: "bg-pink-500/10 border-pink-500/30 hover:bg-pink-500/15",
+    iconColor: "text-pink-400",
     members: "2.1k",
     whatsappLink: "https://chat.whatsapp.com/parenting-support-group"
   },
@@ -29,8 +29,8 @@ const COMMUNITY_THREADS = [
     title: "Men's Cave",
     description: "A brotherhood for authentic conversations about masculinity and mental health",
     icon: Shield,
-    color: "bg-gray-50 border-gray-200 hover:bg-gray-100",
-    iconColor: "text-gray-600",
+    color: "bg-muted/50 border-border hover:bg-muted",
+    iconColor: "text-muted-foreground",
     members: "1.8k",
     whatsappLink: "https://chat.whatsapp.com/mens-mental-health-group"
   },
@@ -39,8 +39,8 @@ const COMMUNITY_THREADS = [
     title: "Broken but Healed",
     description: "Stories of resilience, recovery, and finding light in the darkest moments",
     icon: Heart,
-    color: "bg-green-50 border-green-200 hover:bg-green-100",
-    iconColor: "text-green-600",
+    color: "bg-green-500/10 border-green-500/30 hover:bg-green-500/15",
+    iconColor: "text-green-400",
     members: "3.2k",
     whatsappLink: "https://chat.whatsapp.com/healing-journey-group"
   },
@@ -49,8 +49,8 @@ const COMMUNITY_THREADS = [
     title: "Sexualities and Sex",
     description: "Open, honest discussions about intimacy, identity, and sexual wellness",
     icon: Sparkles,
-    color: "bg-rose-50 border-rose-200 hover:bg-rose-100",
-    iconColor: "text-rose-600",
+    color: "bg-rose-500/10 border-rose-500/30 hover:bg-rose-500/15",
+    iconColor: "text-rose-400",
     members: "1.9k",
     whatsappLink: "https://chat.whatsapp.com/safe-space-group"
   },
@@ -59,8 +59,8 @@ const COMMUNITY_THREADS = [
     title: "Real Life Confessions",
     description: "Anonymous safe space to share your deepest secrets and truths",
     icon: MessageCircle,
-    color: "bg-orange-50 border-orange-200 hover:bg-orange-100",
-    iconColor: "text-orange-600",
+    color: "bg-orange-500/10 border-orange-500/30 hover:bg-orange-500/15",
+    iconColor: "text-orange-400",
     members: "2.7k",
     whatsappLink: "https://chat.whatsapp.com/confessions-group"
   },
@@ -69,8 +69,8 @@ const COMMUNITY_THREADS = [
     title: "Unspoken Marriages",
     description: "The real talk about relationships, love, and partnership challenges",
     icon: Crown,
-    color: "bg-red-50 border-red-200 hover:bg-red-100",
-    iconColor: "text-red-600",
+    color: "bg-red-500/10 border-red-500/30 hover:bg-red-500/15",
+    iconColor: "text-red-400",
     members: "2.3k",
     whatsappLink: "https://chat.whatsapp.com/marriage-talk-group"
   },
@@ -79,8 +79,8 @@ const COMMUNITY_THREADS = [
     title: "Women's Circle",
     description: "Sisterhood, empowerment, and support through all seasons of womanhood",
     icon: Users,
-    color: "bg-teal-50 border-teal-200 hover:bg-teal-100",
-    iconColor: "text-teal-600",
+    color: "bg-teal-500/10 border-teal-500/30 hover:bg-teal-500/15",
+    iconColor: "text-teal-400",
     members: "2.9k",
     whatsappLink: "https://chat.whatsapp.com/womens-circle-group"
   },
@@ -89,8 +89,8 @@ const COMMUNITY_THREADS = [
     title: "Family",
     description: "Complex family dynamics, generational healing, and creating new traditions",
     icon: Home,
-    color: "bg-amber-50 border-amber-200 hover:bg-amber-100",
-    iconColor: "text-amber-600",
+    color: "bg-amber-500/10 border-amber-500/30 hover:bg-amber-500/15",
+    iconColor: "text-amber-400",
     members: "2.0k",
     whatsappLink: "https://chat.whatsapp.com/family-support-group"
   }
@@ -114,7 +114,7 @@ export default function CommunityThreads() {
                 className={`${thread.color} rounded-2xl border transition-all duration-200 p-5 flex flex-col cursor-pointer transform hover:scale-105`}
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className={`p-2 rounded-lg bg-white/80 ${thread.iconColor}`}>
+                  <div className={`p-2 rounded-lg bg-card/80 ${thread.iconColor}`}>
                     <IconComponent className="w-5 h-5" />
                   </div>
                   <div className="text-sm text-muted-foreground font-medium">

@@ -15,8 +15,8 @@ const RESOURCE_CATEGORIES = [
     title: "Parenting Resources",
     description: "Tools and guides for navigating parenthood",
     icon: Baby,
-    color: "bg-pink-50 border-pink-200",
-    iconColor: "text-pink-600",
+    color: "bg-pink-500/10 border-pink-500/30",
+    iconColor: "text-pink-400",
     resources: [
       {
         title: "The Complete Guide to Gentle Parenting",
@@ -46,8 +46,8 @@ const RESOURCE_CATEGORIES = [
     title: "Mental Health & Wellness",
     description: "Support for emotional and psychological wellbeing",
     icon: Heart,
-    color: "bg-green-50 border-green-200",
-    iconColor: "text-green-600",
+    color: "bg-green-500/10 border-green-500/30",
+    iconColor: "text-green-400",
     resources: [
       {
         title: "Daily Mindfulness Practices",
@@ -77,8 +77,8 @@ const RESOURCE_CATEGORIES = [
     title: "Relationships & Communication",
     description: "Building stronger connections with others",
     icon: Crown,
-    color: "bg-red-50 border-red-200",
-    iconColor: "text-red-600",
+    color: "bg-red-500/10 border-red-500/30",
+    iconColor: "text-red-400",
     resources: [
       {
         title: "Healthy Communication Toolkit",
@@ -108,8 +108,8 @@ const RESOURCE_CATEGORIES = [
     title: "Personal Growth & Self-Discovery",
     description: "Tools for understanding and improving yourself",
     icon: Sparkles,
-    color: "bg-purple-50 border-purple-200",
-    iconColor: "text-purple-600",
+    color: "bg-secondary/10 border-secondary/30",
+    iconColor: "text-secondary",
     resources: [
       {
         title: "Values Clarification Exercise",
@@ -143,7 +143,7 @@ const FEATURED_RESOURCES = [
     author: "Community Team",
     type: "Course",
     isPremium: true,
-    thumbnail: "bg-gradient-to-br from-blue-400 to-purple-500"
+    thumbnail: "bg-gradient-to-br from-primary to-secondary"
   },
   {
     title: "Crisis Resource Hotlines",
@@ -180,7 +180,7 @@ export default function Resources() {
     : null;
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40">
+    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-background via-primary/5 to-secondary/5">
       <Header />
       
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -193,17 +193,17 @@ export default function Resources() {
           </Link>
           
           <div className="text-center mb-8">
-            <h1 className="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-primary via-secondary to-secondary bg-clip-text text-transparent">
               Resources & Tools
             </h1>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Curated resources to support your journey of healing, growth, and authentic connection.
             </p>
           </div>
 
           {/* Search Bar */}
           <div className="relative max-w-md mx-auto mb-8">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
             <Input
               placeholder="Search resources..."
               value={searchTerm}
@@ -217,7 +217,7 @@ export default function Resources() {
           <>
             {/* Featured Resources */}
             <section className="mb-12">
-              <h2 className="text-2xl font-bold mb-6 text-slate-800">Featured Resources</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">Featured Resources</h2>
               <div className="grid gap-6 md:grid-cols-3">
                 {FEATURED_RESOURCES.map((resource, index) => (
                   <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow">
@@ -227,13 +227,13 @@ export default function Resources() {
                         <Badge variant={resource.isPremium ? "default" : "secondary"}>
                           {resource.isPremium ? "Premium" : "Free"}
                         </Badge>
-                        <span className="text-sm text-slate-500">{resource.type}</span>
+                        <span className="text-sm text-muted-foreground">{resource.type}</span>
                       </div>
                       <CardTitle className="text-lg">{resource.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-slate-600 mb-3">{resource.description}</p>
-                      <p className="text-sm text-slate-500 mb-4">By {resource.author}</p>
+                      <p className="text-muted-foreground mb-3">{resource.description}</p>
+                      <p className="text-sm text-muted-foreground mb-4">By {resource.author}</p>
                       <Button className="w-full">
                         {resource.isPremium ? "Access with Premium" : "View Resource"}
                         <ExternalLink className="w-4 h-4 ml-2" />
@@ -246,7 +246,7 @@ export default function Resources() {
 
             {/* Resource Categories */}
             <section>
-              <h2 className="text-2xl font-bold mb-6 text-slate-800">Browse by Category</h2>
+              <h2 className="text-2xl font-bold mb-6 text-foreground">Browse by Category</h2>
               <div className="grid gap-6 md:grid-cols-2">
                 {filteredCategories.map(category => {
                   const IconComponent = category.icon;
@@ -258,7 +258,7 @@ export default function Resources() {
                     >
                       <CardHeader>
                         <div className="flex items-center gap-3 mb-3">
-                          <div className={`p-3 rounded-xl bg-white/80 ${category.iconColor}`}>
+                          <div className={`p-3 rounded-xl bg-card/80 ${category.iconColor}`}>
                             <IconComponent className="w-6 h-6" />
                           </div>
                           <div>
@@ -268,14 +268,14 @@ export default function Resources() {
                             </Badge>
                           </div>
                         </div>
-                        <CardDescription className="text-slate-700">
+                        <CardDescription className="text-foreground">
                           {category.description}
                         </CardDescription>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-2">
                           {category.resources.slice(0, 2).map((resource, index) => (
-                            <div key={index} className="flex items-center gap-2 text-sm text-slate-600">
+                            <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
                               <BookOpen className="w-4 h-4" />
                               <span>{resource.title}</span>
                               {resource.isPremium && (
@@ -284,7 +284,7 @@ export default function Resources() {
                             </div>
                           ))}
                           {category.resources.length > 2 && (
-                            <p className="text-sm text-slate-500">
+                            <p className="text-sm text-muted-foreground">
                               +{category.resources.length - 2} more resources
                             </p>
                           )}
@@ -315,7 +315,7 @@ export default function Resources() {
                     <selectedCategoryData.icon className={`w-8 h-8 ${selectedCategoryData.iconColor}`} />
                     <h2 className="text-2xl font-bold">{selectedCategoryData.title}</h2>
                   </div>
-                  <p className="text-slate-600">{selectedCategoryData.description}</p>
+                  <p className="text-muted-foreground">{selectedCategoryData.description}</p>
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -326,7 +326,7 @@ export default function Resources() {
                           <Badge variant={resource.isPremium ? "default" : "secondary"}>
                             {resource.isPremium ? "Premium" : "Free"}
                           </Badge>
-                          <span className="text-sm text-slate-500">{resource.format}</span>
+                          <span className="text-sm text-muted-foreground">{resource.format}</span>
                         </div>
                         <CardTitle className="text-lg">{resource.title}</CardTitle>
                         <Badge variant="outline" className="w-fit">
@@ -334,7 +334,7 @@ export default function Resources() {
                         </Badge>
                       </CardHeader>
                       <CardContent>
-                        <p className="text-slate-600 mb-4">{resource.description}</p>
+                        <p className="text-muted-foreground mb-4">{resource.description}</p>
                         <Button className="w-full" variant={resource.isPremium ? "default" : "outline"}>
                           {resource.format === "Video" && <Play className="w-4 h-4 mr-2" />}
                           {resource.format === "PDF" && <Download className="w-4 h-4 mr-2" />}

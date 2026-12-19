@@ -51,7 +51,7 @@ export default function Auth() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <img 
-            src="/images/logo.png" 
+            src="/lovable-uploads/908596b0-cf81-451c-a157-6b120721fea6.png" 
             alt="Insidelyf Logo" 
             className="h-12 w-auto mx-auto mb-4"
           />

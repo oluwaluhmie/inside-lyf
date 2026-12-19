@@ -5,7 +5,7 @@ const PODCAST_LINK = "https://podcasters.spotify.com/podcast-link";
 
 export default function PodcastPromo() {
   return (
-    <div className="bg-blue-50/80 border border-blue-200 rounded-2xl flex flex-col sm:flex-row items-center gap-4 sm:gap-6 px-5 py-4 mb-4 shadow hover:shadow-md transition animate-fade-in w-full">
+    <div className="bg-primary/10 border border-primary/30 rounded-2xl flex flex-col sm:flex-row items-center gap-4 sm:gap-6 px-5 py-4 mb-4 shadow hover:shadow-md transition animate-fade-in w-full">
       <div className="flex-shrink-0 text-2xl">🎙️</div>
       <div className="flex-1 text-center sm:text-left">
         <div className="font-semibold text-primary mb-1">Listen to Our Podcast</div>

@@ -4,7 +4,7 @@ import { Facebook, Instagram, Youtube, ArrowRight } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-12 mt-16">
+    <footer className="bg-card/60 border-t border-border text-white py-12 mt-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo and Description */}
@@ -30,26 +30,26 @@ export default function Footer() {
             </p>
             <div className="flex gap-4 mb-6">
               <Link to="/write" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="w-full sm:w-auto">
-                <Button variant="outline" className="border-gray-600 text-amber-500 hover:bg-gray-800 hover:text-amber-400 w-full sm:w-auto">
+                <Button variant="outline" className="border-border text-amber-500 hover:bg-gray-800 hover:text-amber-400 w-full sm:w-auto">
                   Share Your Story
                 </Button>
               </Link>
             </div>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6">
-              <p className="text-gray-400 text-sm w-full sm:w-auto sm:text-center">Follow InsideLyf</p>
+              <p className="text-muted-foreground text-sm w-full sm:w-auto sm:text-center">Follow InsideLyf</p>
               <div className="flex items-center gap-3 sm:gap-4">
-                <a href="https://web.facebook.com/insidelyf" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#61B34F] transition-colors">
+                <a href="https://web.facebook.com/insidelyf" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#61B34F] transition-colors">
                   <Facebook className="w-5 h-5" />
                 </a>
-                <a href="https://www.instagram.com/realinsidelyf" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#61B34F] transition-colors">
+                <a href="https://www.instagram.com/realinsidelyf" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#61B34F] transition-colors">
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a href="https://x.com/realinsidelyf" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#61B34F] transition-colors">
+                <a href="https://x.com/realinsidelyf" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#61B34F] transition-colors">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                   </svg>
                 </a>
-                <a href="https://www.youtube.com/@realinsidelyf" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#61B34F] transition-colors">
+                <a href="https://www.youtube.com/@realinsidelyf" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#61B34F] transition-colors">
                   <Youtube className="w-5 h-5" />
                 </a>
               </div>
@@ -83,17 +83,17 @@ export default function Footer() {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <div className="text-gray-400 text-sm">
+        <div className="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <div className="text-muted-foreground text-sm">
             © 2024 InsideLyf. All rights reserved.
           </div>
-          <div className="text-gray-400 text-sm mt-4 md:mt-0">
+          <div className="text-muted-foreground text-sm mt-4 md:mt-0">
             <p>InsideLyf is a product of Realifesentry Communications</p>
           </div>
         </div>
 
         {/* Disclaimer */}
-        <div className="mt-6 text-xs text-gray-500 border-t border-gray-700 pt-6">
+        <div className="mt-6 text-xs text-muted-foreground border-t border-border pt-6">
           <p>
             <strong>Important:</strong> Insidelyf provides a platform for sharing experiences and peer support. 
             This is not a substitute for professional mental health treatment. If you are experiencing a mental health crisis, 

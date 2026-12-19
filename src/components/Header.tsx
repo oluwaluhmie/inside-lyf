@@ -9,13 +9,13 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
+    <header className="bg-background/70 backdrop-blur-xl border-b border-border/60 sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
             <img 
-              src="/images/logo.png" 
+              src="/lovable-uploads/908596b0-cf81-451c-a157-6b120721fea6.png" 
               alt="Insidelyf Logo" 
               className="h-8 w-auto"
             />

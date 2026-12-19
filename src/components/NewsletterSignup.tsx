@@ -92,7 +92,7 @@ export default function NewsletterSignup() {
   };
 
   return (
-    <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-5 mb-4 shadow-sm">
+    <div className="bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/30 rounded-2xl p-5 mb-4 shadow-sm">
       <div className="flex items-center gap-2 mb-2">
         <Mail className="w-5 h-5 text-primary" />
         <h3 className="font-semibold text-primary">Stay Connected</h3>
@@ -102,7 +102,7 @@ export default function NewsletterSignup() {
       </p>
       
       {isSubscribed ? (
-        <div className="flex items-center gap-2 text-green-600 font-medium animate-fade-in">
+        <div className="flex items-center gap-2 text-green-400 font-medium animate-fade-in">
           <Check className="w-5 h-5" />
           Thanks for subscribing! Check your email.
         </div>
@@ -117,7 +117,7 @@ export default function NewsletterSignup() {
                 setEmail(e.target.value);
                 setError(null);
               }}
-              className="flex-1 bg-white"
+              className="flex-1 bg-card"
               required
               disabled={isLoading}
             />
@@ -130,7 +130,7 @@ export default function NewsletterSignup() {
             </Button>
           </div>
           {error && (
-            <div className="flex items-center gap-2 text-red-600 text-sm">
+            <div className="flex items-center gap-2 text-red-400 text-sm">
               <AlertCircle className="w-4 h-4" />
               {error}
             </div>

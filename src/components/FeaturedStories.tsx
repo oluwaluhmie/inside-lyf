@@ -31,7 +31,7 @@ export default function FeaturedStories() {
       {FEATURED.map((story, i) => (
         <div
           key={story.id}
-          className="bg-white shadow-md rounded-xl px-5 py-5 transition hover:shadow-xl border border-border"
+          className="bg-card shadow-md rounded-xl px-5 py-5 transition hover:shadow-xl border border-border"
         >
           <div className="flex items-center gap-2 mb-1 text-sm text-muted-foreground font-medium">
             <span>Featured Story</span>

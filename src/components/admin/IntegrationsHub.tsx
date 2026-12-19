@@ -150,10 +150,10 @@ export default function IntegrationsHub({ userRole }: IntegrationsHubProps) {
 
   const getHealthColor = (health: string) => {
     switch (health) {
-      case 'good': return 'text-green-600';
-      case 'warning': return 'text-yellow-600';
-      case 'error': return 'text-red-600';
-      default: return 'text-gray-600';
+      case 'good': return 'text-green-400';
+      case 'warning': return 'text-yellow-400';
+      case 'error': return 'text-red-400';
+      default: return 'text-muted-foreground';
     }
   };
 

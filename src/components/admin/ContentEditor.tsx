@@ -440,8 +440,8 @@ export default function ContentEditor({ userRole }: ContentEditorProps) {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <div className="h-20 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
-                        <span className="text-gray-500">728 x 90</span>
+                      <div className="h-20 bg-muted border-2 border-dashed border-border rounded-lg flex items-center justify-center">
+                        <span className="text-muted-foreground">728 x 90</span>
                       </div>
                       <div className="flex gap-2">
                         <Button size="sm" variant="outline">Configure</Button>
@@ -458,8 +458,8 @@ export default function ContentEditor({ userRole }: ContentEditorProps) {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <div className="h-32 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
-                        <span className="text-gray-500">300 x 250</span>
+                      <div className="h-32 bg-muted border-2 border-dashed border-border rounded-lg flex items-center justify-center">
+                        <span className="text-muted-foreground">300 x 250</span>
                       </div>
                       <div className="flex gap-2">
                         <Button size="sm" variant="outline">Configure</Button>
@@ -476,8 +476,8 @@ export default function ContentEditor({ userRole }: ContentEditorProps) {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <div className="h-20 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
-                        <span className="text-gray-500">728 x 90</span>
+                      <div className="h-20 bg-muted border-2 border-dashed border-border rounded-lg flex items-center justify-center">
+                        <span className="text-muted-foreground">728 x 90</span>
                       </div>
                       <div className="flex gap-2">
                         <Button size="sm" variant="outline">Configure</Button>

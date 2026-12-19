@@ -46,7 +46,7 @@ export default function CommentManagement({ userRole = 'admin', assignedSegments
   };
 
   return (
-    <div className="bg-white rounded-xl border">
+    <div className="bg-card rounded-xl border">
       <div className="p-6 pb-8 border-b">
         <h3 className="text-lg font-semibold mb-2">Comment Management</h3>
         <p className="text-sm text-muted-foreground mt-1">
@@ -78,9 +78,9 @@ export default function CommentManagement({ userRole = 'admin', assignedSegments
               </TableCell>
               <TableCell>
                 <span className={`px-2 py-1 rounded-full text-xs ${
-                  comment.status === 'Approved' ? 'bg-green-100 text-green-800' :
-                  comment.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
-                  'bg-red-100 text-red-800'
+                  comment.status === 'Approved' ? 'bg-green-500/15 text-green-400' :
+                  comment.status === 'Pending' ? 'bg-yellow-500/15 text-yellow-400' :
+                  'bg-red-500/15 text-red-400'
                 }`}>
                   {comment.status}
                 </span>
@@ -95,7 +95,7 @@ export default function CommentManagement({ userRole = 'admin', assignedSegments
                       variant="ghost" 
                       size="sm" 
                       onClick={() => handleApproveComment(comment.id)}
-                      className="text-green-600 hover:text-green-700"
+                      className="text-green-400 hover:text-green-700"
                     >
                       <CheckCircle className="w-4 h-4" />
                     </Button>
@@ -104,7 +104,7 @@ export default function CommentManagement({ userRole = 'admin', assignedSegments
                     variant="ghost" 
                     size="sm"
                     onClick={() => handleDeleteComment(comment.id)}
-                    className="text-red-600 hover:text-red-700"
+                    className="text-red-400 hover:text-red-700"
                   >
                     <Trash2 className="w-4 h-4" />
                   </Button>

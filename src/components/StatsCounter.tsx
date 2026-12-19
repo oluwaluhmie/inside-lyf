@@ -73,10 +73,10 @@ export default function StatsCounter() {
   };
 
   return (
-    <section className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white rounded-3xl p-8 shadow-xl relative">
+    <section className="bg-gradient-to-r from-primary via-secondary to-pink-600 text-white rounded-3xl p-8 shadow-xl relative">
       <div className="text-center mb-6">
         <h2 className="text-2xl font-bold mb-2">The Impact We're Making Together</h2>
-        <p className="text-blue-100">Real numbers from our growing community</p>
+        <p className="text-white/80">Real numbers from our growing community</p>
       </div>
       
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
@@ -85,7 +85,7 @@ export default function StatsCounter() {
             <div className="text-3xl lg:text-4xl font-black mb-2">
               {counts[index].toLocaleString()}{stat.suffix}
             </div>
-            <div className="text-sm lg:text-base text-blue-100 font-medium">
+            <div className="text-sm lg:text-base text-white/80 font-medium">
               {stat.label}
             </div>
           </div>
@@ -103,25 +103,25 @@ export default function StatsCounter() {
           </Button>
           
           {showShareOptions && (
-            <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 flex gap-2 z-10">
+            <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 bg-card rounded-lg shadow-lg p-3 flex gap-2 z-10">
               <Button
                 size="sm"
                 onClick={() => handleShare('facebook')}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-primary hover:bg-primary/90 text-white"
               >
                 <Facebook className="w-4 h-4" />
               </Button>
               <Button
                 size="sm"
                 onClick={() => handleShare('twitter')}
-                className="bg-sky-500 hover:bg-sky-600 text-white"
+                className="bg-primary hover:bg-primary text-white"
               >
                 <Twitter className="w-4 h-4" />
               </Button>
               <Button
                 size="sm"
                 onClick={() => handleShare('linkedin')}
-                className="bg-blue-700 hover:bg-blue-800 text-white"
+                className="bg-primary/90 hover:bg-primary/90 text-white"
               >
                 <Linkedin className="w-4 h-4" />
               </Button>

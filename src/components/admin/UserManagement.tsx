@@ -73,7 +73,7 @@ export default function UserManagement({ userRole = 'super_admin' }: UserManagem
   // Only super admins and user admins can see all users
   if (userRole === 'moderator' || (userRole !== 'super_admin' && userRole !== 'user_admin')) {
     return (
-      <div className="bg-white rounded-xl border p-6">
+      <div className="bg-card rounded-xl border p-6">
         <h3 className="text-lg font-semibold mb-4">Access Restricted</h3>
         <p className="text-muted-foreground">
           You don't have permission to access user management. Contact a Super Admin or User Admin for assistance.
@@ -140,14 +140,14 @@ export default function UserManagement({ userRole = 'super_admin' }: UserManagem
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl border p-6">
+      <div className="bg-card rounded-xl border p-6">
         <p>Loading users...</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl border">
+    <div className="bg-card rounded-xl border">
       <div className="p-6 pb-8 border-b">
         <div className="flex justify-between items-center mb-6">
           <h3 className="text-lg font-semibold">User Management</h3>
@@ -282,7 +282,7 @@ export default function UserManagement({ userRole = 'super_admin' }: UserManagem
                         variant="ghost" 
                         size="sm"
                         onClick={() => handleSuspendUser(user.id)}
-                        className="text-orange-600 hover:text-orange-700"
+                        className="text-orange-400 hover:text-orange-700"
                       >
                         <UserX className="w-4 h-4" />
                       </Button>
@@ -290,7 +290,7 @@ export default function UserManagement({ userRole = 'super_admin' }: UserManagem
                         variant="ghost" 
                         size="sm"
                         onClick={() => handleBanUser(user.id)}
-                        className="text-red-600 hover:text-red-700"
+                        className="text-red-400 hover:text-red-700"
                       >
                         <Ban className="w-4 h-4" />
                       </Button>
@@ -300,7 +300,7 @@ export default function UserManagement({ userRole = 'super_admin' }: UserManagem
                       variant="ghost" 
                       size="sm"
                       onClick={() => handleActivateUser(user.id)}
-                      className="text-green-600 hover:text-green-700"
+                      className="text-green-400 hover:text-green-700"
                     >
                       <Shield className="w-4 h-4" />
                     </Button>

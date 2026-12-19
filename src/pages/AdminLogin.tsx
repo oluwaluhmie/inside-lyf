@@ -54,10 +54,10 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border border-purple-500/20 bg-slate-800/90 backdrop-blur-sm">
+    <div className="min-h-screen bg-gradient-to-br from-background via-secondary/15 to-background flex items-center justify-center p-4">
+      <Card className="w-full max-w-md border border-secondary/20 bg-card/90 backdrop-blur-sm">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 p-3 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full w-fit">
+          <div className="mx-auto mb-4 p-3 bg-gradient-to-r from-secondary to-primary rounded-full w-fit">
             <Shield className="h-8 w-8 text-white" />
           </div>
           <CardTitle className="text-2xl font-bold text-white">
@@ -72,7 +72,7 @@ export default function AdminLogin() {
             <div className="space-y-2">
               <Label htmlFor="admin-email" className="text-slate-200">Admin Email</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                 <Input
                   id="admin-email"
                   type="email"
@@ -80,14 +80,14 @@ export default function AdminLogin() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="admin@insidelyf.com"
-                  className="bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-400 pl-10 focus:border-purple-500"
+                  className="bg-muted/60 border-border text-white placeholder:text-muted-foreground pl-10 focus:border-secondary"
                 />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="admin-password" className="text-slate-200">Password</Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                 <Input
                   id="admin-password"
                   type="password"
@@ -95,13 +95,13 @@ export default function AdminLogin() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="Enter your password"
-                  className="bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-400 pl-10 focus:border-purple-500"
+                  className="bg-muted/60 border-border text-white placeholder:text-muted-foreground pl-10 focus:border-secondary"
                 />
               </div>
             </div>
             <Button 
               type="submit" 
-              className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold"
+              className="w-full bg-gradient-to-r from-secondary to-primary hover:from-secondary/90 hover:to-primary/90 text-white font-semibold"
               disabled={loading}
             >
               {loading ? "Verifying Access..." : "Access Dashboard"}
@@ -109,19 +109,19 @@ export default function AdminLogin() {
           </form>
 
           <div className="mt-6 text-center">
-            <p className="text-slate-400 text-sm">
+            <p className="text-muted-foreground text-sm">
               Need regular access?{" "}
               <button 
                 onClick={() => navigate("/auth")}
-                className="text-purple-400 hover:text-purple-300"
+                className="text-secondary hover:text-white/80"
               >
                 User Login
               </button>
             </p>
           </div>
 
-          <div className="mt-4 p-3 bg-slate-700/30 rounded-lg border border-slate-600">
-            <p className="text-xs text-slate-400 text-center">
+          <div className="mt-4 p-3 bg-muted/40 rounded-lg border border-border">
+            <p className="text-xs text-muted-foreground text-center">
               This area is restricted to authorized administrators only.
               All access attempts are logged and monitored.
             </p>

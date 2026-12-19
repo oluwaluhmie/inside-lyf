@@ -192,7 +192,7 @@ export default function About() {
                 >
                   Join Community
                 </Button>
-                <Button size="lg" variant="outline" className="border-white text-foreground bg-white hover:bg-gray-800 hover:text-white w-full sm:w-auto" asChild>
+                <Button size="lg" variant="outline" className="border-white text-foreground bg-card hover:bg-gray-800 hover:text-white w-full sm:w-auto" asChild>
                   <Link to="/stories">Browse Stories</Link>
                 </Button>
               </div>

@@ -84,7 +84,7 @@ const FootballBanter = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-emerald-50/30 to-green-50/40">
+    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-background via-emerald-500/5 to-green-500/5">
       <Header />
       
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -122,7 +122,7 @@ const FootballBanter = () => {
                 className="mb-3"
               />
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-muted-foreground">
                   Keep it friendly and respectful!
                 </span>
                 <Button 
@@ -148,24 +148,24 @@ const FootballBanter = () => {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
                     <span className="font-semibold">{post.author}</span>
-                    <span className="text-sm text-gray-500">{post.time}</span>
+                    <span className="text-sm text-muted-foreground">{post.time}</span>
                   </div>
-                  <p className="text-gray-800 mb-4">{post.content}</p>
+                  <p className="text-foreground mb-4">{post.content}</p>
                   <div className="flex items-center gap-6">
                     <button 
                       onClick={() => handleLike(post.id)}
                       className={`flex items-center gap-2 transition-colors ${
-                        post.liked ? 'text-emerald-600' : 'text-gray-500 hover:text-emerald-600'
+                        post.liked ? 'text-emerald-400' : 'text-muted-foreground hover:text-emerald-600'
                       }`}
                     >
                       <ThumbsUp className={`h-5 w-5 ${post.liked ? 'fill-current' : ''}`} />
                       <span className="text-sm">{post.likes}</span>
                     </button>
-                    <button className="flex items-center gap-2 text-gray-500 hover:text-emerald-600 transition-colors">
+                    <button className="flex items-center gap-2 text-muted-foreground hover:text-emerald-600 transition-colors">
                       <MessageCircle className="h-5 w-5" />
                       <span className="text-sm">{post.comments}</span>
                     </button>
-                    <button className="flex items-center gap-2 text-gray-500 hover:text-emerald-600 transition-colors">
+                    <button className="flex items-center gap-2 text-muted-foreground hover:text-emerald-600 transition-colors">
                       <Share2 className="h-5 w-5" />
                       <span className="text-sm">Share</span>
                     </button>
@@ -177,9 +177,9 @@ const FootballBanter = () => {
         </div>
 
         {/* Community Guidelines */}
-        <Card className="mt-8 p-6 bg-emerald-50 border-emerald-200">
-          <h3 className="font-semibold text-emerald-900 mb-3">Community Guidelines</h3>
-          <ul className="space-y-2 text-sm text-emerald-800">
+        <Card className="mt-8 p-6 bg-emerald-500/10 border-emerald-500/30">
+          <h3 className="font-semibold text-emerald-400 mb-3">Community Guidelines</h3>
+          <ul className="space-y-2 text-sm text-emerald-400">
             <li>• Keep the banter friendly and fun - no personal attacks</li>
             <li>• Respect all clubs and their supporters</li>
             <li>• No hate speech, racism, or discrimination</li>

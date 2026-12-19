@@ -140,7 +140,7 @@ export default function LogsMonitoring({ userRole }: LogsMonitoringProps) {
               <Button 
                 variant="outline" 
                 onClick={() => setAutoRefresh(!autoRefresh)}
-                className={autoRefresh ? "bg-green-50" : ""}
+                className={autoRefresh ? "bg-green-500/10" : ""}
               >
                 <RefreshCw className={`w-4 h-4 mr-2 ${autoRefresh ? 'animate-spin' : ''}`} />
                 Auto Refresh

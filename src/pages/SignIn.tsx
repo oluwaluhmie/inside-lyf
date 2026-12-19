@@ -83,11 +83,11 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/40">
+    <div className="min-h-screen w-full flex flex-col bg-gradient-to-br from-background via-primary/5 to-secondary/5">
       <Header />
       
       <main className="flex-1 flex items-center justify-center max-w-4xl w-full mx-auto px-4 sm:px-6 py-12">
-        <Card className="w-full max-w-md border-none bg-white/80 backdrop-blur-sm shadow-lg">
+        <Card className="w-full max-w-md border-none bg-card/80 backdrop-blur-sm shadow-lg">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Welcome Back</CardTitle>
             <CardDescription className="text-base">
@@ -99,7 +99,7 @@ export default function SignIn() {
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                  <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                   <Input
                     id="email"
                     type="email"
@@ -107,7 +107,7 @@ export default function SignIn() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="bg-white pl-10"
+                    className="bg-card pl-10"
                   />
                 </div>
               </div>
@@ -115,7 +115,7 @@ export default function SignIn() {
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                  <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
@@ -123,12 +123,12 @@ export default function SignIn() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="bg-white pl-10 pr-10"
+                    className="bg-card pl-10 pr-10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
+                    className="absolute right-3 top-3 text-muted-foreground hover:text-muted-foreground"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -139,7 +139,7 @@ export default function SignIn() {
                 <button 
                   type="button" 
                   onClick={() => setShowForgotPassword(true)}
-                  className="text-sm text-blue-600 hover:text-blue-700"
+                  className="text-sm text-primary hover:text-primary"
                 >
                   Forgot password?
                 </button>
@@ -147,7 +147,7 @@ export default function SignIn() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3"
+                className="w-full bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white font-semibold py-3"
                 disabled={isLoading}
               >
                 {isLoading ? "Signing in..." : "Sign In"}
@@ -155,9 +155,9 @@ export default function SignIn() {
             </form>
 
             <div className="mt-6 text-center">
-              <p className="text-slate-600">
+              <p className="text-muted-foreground">
                 Don't have an account?{" "}
-                <Link to="/signup" className="text-blue-600 hover:text-blue-700 font-medium">
+                <Link to="/signup" className="text-primary hover:text-primary font-medium">
                   Join our community
                 </Link>
               </p>
@@ -179,7 +179,7 @@ export default function SignIn() {
             <div className="space-y-2">
               <Label htmlFor="reset-email">Email Address</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
                 <Input
                   id="reset-email"
                   type="email"
@@ -202,7 +202,7 @@ export default function SignIn() {
               </Button>
               <Button
                 type="submit"
-                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                className="flex-1 bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90"
                 disabled={isResetting}
               >
                 {isResetting ? "Sending..." : "Send Reset Link"}

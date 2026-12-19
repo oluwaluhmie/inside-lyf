@@ -42,7 +42,7 @@ export default function UserProfileManagement({ userRole = 'admin' }: UserProfil
   const canModify = userRole === 'admin';
 
   return (
-    <div className="bg-white rounded-xl border p-6 pb-8">
+    <div className="bg-card rounded-xl border p-6 pb-8">
       <h3 className="text-lg font-semibold mb-6">User Profile Management</h3>
       
       <div className="space-y-4">
@@ -50,20 +50,20 @@ export default function UserProfileManagement({ userRole = 'admin' }: UserProfil
           <div key={user.id} className="border rounded-lg p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
-                  <User className="w-5 h-5 text-gray-600" />
+                <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center">
+                  <User className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-medium">{user.name}</h4>
                     {user.role === 'moderator' && (
-                      <div className="flex items-center gap-1 bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs">
+                      <div className="flex items-center gap-1 bg-primary/15 text-primary px-2 py-1 rounded-full text-xs">
                         <Shield className="w-3 h-3" />
                         <span>Moderator</span>
                       </div>
                     )}
                   </div>
-                  <p className="text-sm text-gray-600">{user.email}</p>
+                  <p className="text-sm text-muted-foreground">{user.email}</p>
                 </div>
               </div>
               
@@ -77,11 +77,11 @@ export default function UserProfileManagement({ userRole = 'admin' }: UserProfil
             
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <span className="text-gray-500">Join Date:</span>
+                <span className="text-muted-foreground">Join Date:</span>
                 <p className="font-medium">{user.joinDate}</p>
               </div>
               <div>
-                <span className="text-gray-500">Role:</span>
+                <span className="text-muted-foreground">Role:</span>
                 <p className="font-medium capitalize">{user.role}</p>
               </div>
             </div>
@@ -90,7 +90,7 @@ export default function UserProfileManagement({ userRole = 'admin' }: UserProfil
       </div>
       
       {!canModify && (
-        <p className="text-sm text-gray-500 mt-4">
+        <p className="text-sm text-muted-foreground mt-4">
           As a moderator, you can view user profiles but cannot modify them.
         </p>
       )}
