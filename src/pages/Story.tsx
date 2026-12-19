@@ -75,7 +75,7 @@ export default function Story() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("posts")
-        .select("id, title, content, created_at, author_name, is_anonymous, tone, media, like_count")
+        .select("id, title, content, created_at, author_name, is_anonymous, tone, media, like_count, status")
         .eq("id", id!)
         .maybeSingle();
       if (error) throw error;
@@ -208,6 +208,7 @@ export default function Story() {
       }))
     : SAMPLE_COMMENTS;
   const otherMedia = media.filter((m) => m !== coverMedia);
+  const isLive = !post || post.status === "published";
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -238,6 +239,14 @@ export default function Story() {
               {STORY_DATA.category}
             </span>
           </div>
+
+          {post && !isLive && (
+            <div role="status" className="mb-6 rounded-2xl border border-border bg-secondary/40 px-5 py-4 text-sm">
+              {post.status === "rejected"
+                ? "This story was not approved, so it isn't shown on the site."
+                : "This story is waiting for approval. Only you and our team can see it until it's approved."}
+            </div>
+          )}
 
           {/* Title */}
           <h1 className="mb-6">{STORY_DATA.title}</h1>
@@ -348,6 +357,8 @@ export default function Story() {
               <p className="text-muted-foreground">
                 This is a sample story. Reflections are open on stories shared by our members.
               </p>
+            ) : !isLive ? (
+              <p className="text-muted-foreground">Reflections open once this story is approved.</p>
             ) : (
               <>
                 <Textarea
@@ -385,7 +396,7 @@ export default function Story() {
           <div className="border-t border-border pt-8">
             <h2 className="mb-6">Community Reflections ({STORY_DATA.commentCount})</h2>
             
-            {post && (
+            {post && isLive && (
               <div className="bg-card rounded-3xl p-6 mb-6 border border-border">
                 <Textarea
                   placeholder="What I learned from this story..."

@@ -97,14 +97,14 @@ export default function WriteStory() {
       sessionStorage.removeItem(DRAFT_KEY);
       queryClient.invalidateQueries({ queryKey: ["stories"] });
       toast({
-        title: "Story Published!",
-        description: "Your story has been shared with the community.",
+        title: "Story submitted!",
+        description: "It will go live once our team has approved it.",
       });
       navigate(`/story/${id}`);
     },
     onError: (error: Error) => {
       toast({
-        title: "We couldn't publish your story",
+        title: "We couldn't submit your story",
         description: error.message || "Please try again.",
         variant: "destructive",
       });
@@ -151,7 +151,7 @@ export default function WriteStory() {
     if (!user) {
       toast({
         title: "Sign in to publish",
-        description: "Your draft is saved here. Sign in, then come back to publish it.",
+        description: "Your draft is saved here. Sign in, then come back to submit it.",
       });
       navigate("/auth");
       return;
@@ -312,11 +312,11 @@ export default function WriteStory() {
                 size="lg"
                 className="w-full bg-card text-primary hover:bg-card/90 mb-3"
               >
-                {publish.isPending ? "Publishing..." : "Publish My Story"}
+                {publish.isPending ? "Submitting..." : "Publish My Story"}
               </Button>
               <p className="text-sm opacity-90">
                 {user
-                  ? "You're about to touch someone's life."
+                  ? "Your story goes live once our team approves it."
                   : "You'll be asked to sign in before publishing. Your draft is kept."}
               </p>
             </div>
