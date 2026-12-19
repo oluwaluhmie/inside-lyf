@@ -169,7 +169,7 @@ const Contact = () => {
           <h2 className="text-2xl font-bold mb-4">Need Immediate Help?</h2>
           <p className="mb-6">If you're experiencing a mental health crisis or need emergency support, please visit our Safety Resources page for comprehensive emergency contacts and crisis support information.</p>
           <Link to="/safety">
-            <Button variant="secondary" size="lg">
+            <Button variant="secondary" size="lg" className="h-auto min-h-11 max-w-full whitespace-normal py-2">
               View Safety Resources & Emergency Contacts
             </Button>
           </Link>

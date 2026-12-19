@@ -18,7 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function Profile() {
   const [activeTab, setActiveTab] = useState("stories");
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [userStories, setUserStories] = useState<any[]>([]);
@@ -37,7 +37,11 @@ export default function Profile() {
 
   useEffect(() => {
     const fetchProfile = async () => {
-      if (!user) return;
+      if (authLoading) return;
+      if (!user) {
+        setLoading(false);
+        return;
+      }
       
       try {
         const { data, error } = await supabase
@@ -61,7 +65,7 @@ export default function Profile() {
     };
 
     fetchProfile();
-  }, [user]);
+  }, [user, authLoading]);
 
   useEffect(() => {
     const fetchUserStories = async () => {
