@@ -9,18 +9,10 @@ import StatsOverview from "@/components/admin/StatsOverview";
 import PostManagement from "@/components/admin/PostManagement";
 import CommentManagement from "@/components/admin/CommentManagement";
 import UserManagement from "@/components/admin/UserManagement";
-import UserProfileManagement from "@/components/admin/UserProfileManagement";
 import CircleManagement from "@/components/admin/CircleManagement";
 import CommunitySuggestions from "@/components/admin/CommunitySuggestions";
 import Analytics from "@/components/admin/Analytics";
 import DatabaseManagement from "@/components/admin/DatabaseManagement";
-import Security from "@/components/admin/Security";
-import LogsMonitoring from "@/components/admin/LogsMonitoring";
-import NotificationSystem from "@/components/admin/NotificationSystem";
-import ContentEditor from "@/components/admin/ContentEditor";
-import SEOTools from "@/components/admin/SEOTools";
-import IntegrationsHub from "@/components/admin/IntegrationsHub";
-import CustomizationPanel from "@/components/admin/CustomizationPanel";
 import { useAdminPermissions } from "@/hooks/useAdminPermissions";
 
 export default function AdminDashboard() {
@@ -68,20 +60,12 @@ export default function AdminDashboard() {
   const availableTabs = [
     { key: 'overview', label: 'Overview', component: <StatsOverview /> },
     { key: 'posts', label: 'Posts', component: <PostManagement userRole={role as any} /> },
-    { key: 'comments', label: 'Comments', component: <CommentManagement userRole={role as any} assignedSegments={assignedSegments} /> },
-    { key: 'circles', label: 'Circles', component: <CircleManagement userRole={role as any} /> },
+    { key: 'comments', label: 'Comments', component: <CommentManagement /> },
+    { key: 'circles', label: 'Circles', component: <CircleManagement userRole={role} /> },
     { key: 'suggestions', label: 'Suggestions', component: <CommunitySuggestions /> },
-    { key: 'users', label: 'Users', component: <UserManagement /> },
-    { key: 'profiles', label: 'Profiles', component: <UserProfileManagement /> },
+    { key: 'users', label: 'Users', component: <UserManagement userRole={role} /> },
     { key: 'analytics', label: 'Analytics', component: <Analytics /> },
     { key: 'database', label: 'Database', component: <DatabaseManagement userRole={role as any} /> },
-    { key: 'security', label: 'Security', component: <Security userRole={role as any} /> },
-    { key: 'logs', label: 'Logs', component: <LogsMonitoring userRole={role as any} /> },
-    { key: 'notifications', label: 'Notifications', component: <NotificationSystem userRole={role as any} /> },
-    { key: 'content', label: 'Content', component: <ContentEditor userRole={role as any} /> },
-    { key: 'seo', label: 'SEO', component: <SEOTools userRole={role as any} /> },
-    { key: 'integrations', label: 'Integrations', component: <IntegrationsHub userRole={role as any} /> },
-    { key: 'customization', label: 'Customization', component: <CustomizationPanel userRole={role as any} /> },
   ].filter(tab => permissions.canAccessTab(tab.key));
 
   return (

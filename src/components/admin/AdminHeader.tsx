@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Settings } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 import { AdminRole, ROLE_LABELS } from "@/types/adminRoles";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
@@ -15,6 +16,7 @@ interface AdminHeaderProps {
 export default function AdminHeader({ userRole = 'super_admin', roleLabel }: AdminHeaderProps) {
   const displayRoleLabel = roleLabel || ROLE_LABELS[userRole];
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const { user, signOut } = useAuth();
   
   return (
     <>
@@ -23,18 +25,19 @@ export default function AdminHeader({ userRole = 'super_admin', roleLabel }: Adm
         <DialogHeader>
           <DialogTitle>Admin Settings</DialogTitle>
           <DialogDescription>
-            Configure your admin dashboard preferences and settings.
+            Your admin account details.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <h3 className="font-medium">Account Information</h3>
+            {user?.email && <p className="text-sm text-muted-foreground break-all">Signed in as: {user.email}</p>}
             <p className="text-sm text-muted-foreground">Role: {displayRoleLabel}</p>
           </div>
-          <div className="space-y-2">
-            <h3 className="font-medium">Dashboard Preferences</h3>
-            <p className="text-sm text-muted-foreground">Additional settings coming soon...</p>
-          </div>
+          <Button variant="outline" onClick={() => signOut()}>
+            <LogOut className="w-4 h-4 mr-2" />
+            Sign Out
+          </Button>
         </div>
       </DialogContent>
     </Dialog>
@@ -59,6 +62,7 @@ export default function AdminHeader({ userRole = 'super_admin', roleLabel }: Adm
           variant="outline" 
           size="icon"
           className="border-primary text-primary hover:bg-primary/10"
+          aria-label="Admin settings"
           onClick={() => setSettingsOpen(true)}
         >
           <Settings className="w-4 h-4" />

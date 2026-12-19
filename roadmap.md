@@ -1,5 +1,5 @@
 # Current work
 - [x] Replace Overview, Analytics and Database sample figures with secure live reporting.
-- [x] Verify exact totals and access checks with database regression tests; verify display, filters, refresh and export with isolated browser responses.
-
-Signed-in end-to-end checking remains unavailable because the external Supabase session cannot be shared with the checking browser.
+- [x] Connect Comments, Circles and Users to real records; remove pretend controls.
+- [x] Hide Security, Logs, Notifications, Content, SEO, Integrations and Customization (user chose "Hide them for now").
+- [ ] Signed-in click-through of the dashboard: blocked, the user's session cannot be shared with the checking browser.

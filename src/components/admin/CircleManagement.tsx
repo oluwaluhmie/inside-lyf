@@ -1,212 +1,178 @@
-
 import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Plus, Edit, Archive, Users, MessageSquare, Settings, Shield } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Plus, Edit, Users, MessageSquare, Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { AdminRole } from "@/types/adminRoles";
-
-const MOCK_CIRCLES = [
-  { id: 1, name: "Parenting", description: "Support for parents navigating challenges", members: 1250, posts: 89, isActive: true, category: "Family", privacy: "Public", moderators: ["Sarah M.", "John D."] },
-  { id: 2, name: "Mens Cave", description: "Safe space for men to share experiences", members: 890, posts: 67, isActive: true, category: "Men", privacy: "Private", moderators: ["Mark J."] },
-  { id: 3, name: "Womens Circle", description: "Empowering women through shared stories", members: 1100, posts: 134, isActive: true, category: "Women", privacy: "Public", moderators: ["Emma R.", "Lisa K."] },
-  { id: 4, name: "Broken but Healed", description: "Recovery and healing journey", members: 750, posts: 201, isActive: true, category: "Recovery", privacy: "Private", moderators: ["Alex P."] },
-  { id: 5, name: "Unspoken Marriages", description: "Marriage challenges and solutions", members: 620, posts: 156, isActive: false, category: "Relationships", privacy: "Private", moderators: ["Mike L."] },
-];
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface CircleManagementProps {
-  userRole: AdminRole;
-  assignedSegments?: string[];
+  userRole: string;
 }
 
-export default function CircleManagement({ userRole, assignedSegments = [] }: CircleManagementProps) {
-  const [circles, setCircles] = useState(MOCK_CIRCLES);
-  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
-  const [editingCircle, setEditingCircle] = useState<any>(null);
-  const [newCircle, setNewCircle] = useState({
-    name: "",
-    description: "",
-    category: "",
-    privacy: "Public",
-    moderators: "",
-  });
+interface CircleForm {
+  id: string | null;
+  name: string;
+  description: string;
+  isPrivate: boolean;
+}
+
+const EMPTY_FORM: CircleForm = { id: null, name: "", description: "", isPrivate: false };
+const NAME_MAX = 80;
+const DESCRIPTION_MAX = 300;
+
+export default function CircleManagement({ userRole }: CircleManagementProps) {
+  const { user } = useAuth();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [form, setForm] = useState<CircleForm | null>(null);
+  const canEdit = userRole === "super_admin" || userRole === "admin";
 
-  // Permission checks
-  const canCreateCircles = userRole === 'super_admin' || userRole === 'circle_admin';
-  const canEditAllCircles = userRole === 'super_admin' || userRole === 'circle_admin';
-  const canModerateAssigned = userRole === 'moderator' && assignedSegments.length > 0;
+  const circlesQuery = useQuery({
+    queryKey: ["admin-circles"],
+    queryFn: async () => {
+      const [circles, posts] = await Promise.all([
+        supabase.from("communities").select("id, name, description, is_private, member_count, created_at").order("name"),
+        supabase.from("posts").select("community_id").not("community_id", "is", null),
+      ]);
+      if (circles.error) throw circles.error;
+      if (posts.error) throw posts.error;
+      const postCounts = new Map<string, number>();
+      for (const post of posts.data ?? []) {
+        postCounts.set(post.community_id!, (postCounts.get(post.community_id!) ?? 0) + 1);
+      }
+      return (circles.data ?? []).map((circle) => ({
+        ...circle,
+        members: circle.member_count ?? 0,
+        posts: postCounts.get(circle.id) ?? 0,
+      }));
+    },
+  });
 
-  // Filter circles based on permissions
-  const visibleCircles = userRole === 'moderator' 
-    ? circles.filter(circle => assignedSegments.includes(circle.category))
-    : circles;
+  const saveCircle = useMutation({
+    mutationFn: async (values: CircleForm) => {
+      if (!user) throw new Error("Please sign in again.");
+      const name = values.name.trim();
+      const description = values.description.trim();
+      if (!name || !description) throw new Error("Please fill in the name and description.");
+      const fields = { name, description, is_private: values.isPrivate };
+      if (values.id) {
+        const { data, error } = await supabase.from("communities").update(fields).eq("id", values.id).select("id");
+        if (error) throw error;
+        if (!data?.length) throw new Error("You don't have permission to edit this circle.");
+      } else {
+        const { error } = await supabase.from("communities").insert({ ...fields, created_by: user.id });
+        if (error) throw error;
+      }
+      return { name, isNew: !values.id };
+    },
+    onSuccess: ({ name, isNew }) => {
+      queryClient.invalidateQueries({ queryKey: ["admin-circles"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-report"] });
+      setForm(null);
+      toast({ title: isNew ? "Circle Created" : "Circle Updated", description: `${name} has been saved.` });
+    },
+    onError: (error: Error) => {
+      toast({ title: "Couldn't save the circle", description: error.message, variant: "destructive" });
+    },
+  });
 
-  const handleCreateCircle = () => {
-    if (!newCircle.name || !newCircle.description || !newCircle.category) {
-      toast({
-        title: "Error",
-        description: "Please fill in all required fields.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const circle = {
-      id: circles.length + 1,
-      name: newCircle.name,
-      description: newCircle.description,
-      members: 0,
-      posts: 0,
-      isActive: true,
-      category: newCircle.category,
-      privacy: newCircle.privacy,
-      moderators: newCircle.moderators.split(',').map(m => m.trim()).filter(m => m),
-    };
-
-    setCircles([...circles, circle]);
-    setNewCircle({ name: "", description: "", category: "", privacy: "Public", moderators: "" });
-    setIsCreateDialogOpen(false);
-    
-    toast({
-      title: "Circle Created",
-      description: `${newCircle.name} has been created successfully.`,
-    });
-  };
-
-  const toggleCircleStatus = (id: number) => {
-    setCircles(circles.map(circle => 
-      circle.id === id ? { ...circle, isActive: !circle.isActive } : circle
-    ));
-    
-    const circle = circles.find(c => c.id === id);
-    toast({
-      title: "Circle Updated",
-      description: `${circle?.name} has been ${circle?.isActive ? 'deactivated' : 'activated'}.`,
-    });
-  };
+  const circles = circlesQuery.data ?? [];
+  const totalMembers = circles.reduce((sum, circle) => sum + circle.members, 0);
+  const totalPosts = circles.reduce((sum, circle) => sum + circle.posts, 0);
+  const stats = [
+    { title: "Total Circles", value: circles.length, note: `${circles.filter((c) => !c.is_private).length} public`, icon: Shield },
+    { title: "Total Members", value: totalMembers, note: "Across all circles", icon: Users },
+    { title: "Total Posts", value: totalPosts, note: "All circle content", icon: MessageSquare },
+    { title: "Avg Members", value: circles.length ? Math.round(totalMembers / circles.length) : 0, note: "Per circle", icon: Users },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
           <h2 className="text-3xl font-bold tracking-tight mb-2">Circle Management</h2>
           <p className="text-muted-foreground mt-1">Manage community circles and their settings</p>
-          {userRole === 'moderator' && (
-            <p className="text-sm text-primary mt-1">
-              Assigned segments: {assignedSegments.join(', ')}
-            </p>
-          )}
         </div>
-        
-        {canCreateCircles && (
-          <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="w-4 h-4 mr-2" />
-                Create Circle
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
-              <DialogHeader>
-                <DialogTitle>Create New Circle</DialogTitle>
-                <DialogDescription>
-                  Add a new community circle for members to connect and share.
-                </DialogDescription>
-              </DialogHeader>
-              <div className="grid gap-4 py-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Circle Name</Label>
-                  <Input
-                    id="name"
-                    value={newCircle.name}
-                    onChange={(e) => setNewCircle({ ...newCircle, name: e.target.value })}
-                    placeholder="Enter circle name"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="description">Description</Label>
-                  <Textarea
-                    id="description"
-                    value={newCircle.description}
-                    onChange={(e) => setNewCircle({ ...newCircle, description: e.target.value })}
-                    placeholder="Describe the circle's purpose"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="category">Category</Label>
-                  <Select value={newCircle.category} onValueChange={(value) => setNewCircle({ ...newCircle, category: value })}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select category" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Family">Family</SelectItem>
-                      <SelectItem value="Men">Men</SelectItem>
-                      <SelectItem value="Women">Women</SelectItem>
-                      <SelectItem value="Recovery">Recovery</SelectItem>
-                      <SelectItem value="Relationships">Relationships</SelectItem>
-                      <SelectItem value="Mental Health">Mental Health</SelectItem>
-                      <SelectItem value="Career">Career</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="privacy">Privacy</Label>
-                  <Select value={newCircle.privacy} onValueChange={(value) => setNewCircle({ ...newCircle, privacy: value })}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Public">Public</SelectItem>
-                      <SelectItem value="Private">Private</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="moderators">Moderators (comma-separated)</Label>
-                  <Input
-                    id="moderators"
-                    value={newCircle.moderators}
-                    onChange={(e) => setNewCircle({ ...newCircle, moderators: e.target.value })}
-                    placeholder="John Doe, Jane Smith"
-                  />
-                </div>
-              </div>
-              <DialogFooter>
-                <Button type="submit" onClick={handleCreateCircle}>Create Circle</Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+        {canEdit && (
+          <Button onClick={() => setForm(EMPTY_FORM)}>
+            <Plus className="w-4 h-4 mr-2" />
+            Create Circle
+          </Button>
         )}
       </div>
 
-      {/* Circles Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {visibleCircles.map((circle) => (
-          <Card key={circle.id} className={circle.isActive ? "" : "opacity-60"}>
-            <CardHeader>
-              <div className="flex justify-between items-start">
-                <div>
-                  <CardTitle className="text-lg">{circle.name}</CardTitle>
-                  <CardDescription>{circle.description}</CardDescription>
-                </div>
-                <Badge variant={circle.privacy === 'Public' ? 'default' : 'secondary'}>
-                  {circle.privacy}
-                </Badge>
+      <Dialog open={form !== null} onOpenChange={(open) => !open && setForm(null)}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>{form?.id ? "Edit Circle" : "Create New Circle"}</DialogTitle>
+            <DialogDescription>
+              {form?.id ? "Update this circle's details." : "Add a new community circle for members to connect and share."}
+            </DialogDescription>
+          </DialogHeader>
+          {form && (
+            <form
+              className="grid gap-4 py-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                saveCircle.mutate(form);
+              }}
+            >
+              <div className="space-y-2">
+                <Label htmlFor="circle-name">Circle Name</Label>
+                <Input id="circle-name" value={form.name} maxLength={NAME_MAX} placeholder="Enter circle name" onChange={(e) => setForm({ ...form, name: e.target.value })} />
               </div>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex justify-between text-sm">
+              <div className="space-y-2">
+                <Label htmlFor="circle-description">Description</Label>
+                <Textarea id="circle-description" value={form.description} maxLength={DESCRIPTION_MAX} placeholder="Describe the circle's purpose" onChange={(e) => setForm({ ...form, description: e.target.value })} />
+              </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <Label htmlFor="circle-private">Private</Label>
+                  <p className="text-sm text-muted-foreground">Only members can see a private circle</p>
+                </div>
+                <Switch id="circle-private" checked={form.isPrivate} onCheckedChange={(checked) => setForm({ ...form, isPrivate: checked })} />
+              </div>
+              <DialogFooter>
+                <Button type="submit" disabled={saveCircle.isPending}>
+                  {saveCircle.isPending ? "Saving..." : form.id ? "Save Changes" : "Create Circle"}
+                </Button>
+              </DialogFooter>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {circlesQuery.isLoading ? (
+        <p className="text-muted-foreground">Loading circles...</p>
+      ) : circlesQuery.isError ? (
+        <p className="text-destructive">We couldn't load the circles. Please refresh the page.</p>
+      ) : circles.length === 0 ? (
+        <Card>
+          <CardContent className="p-6 text-muted-foreground">No circles have been created yet.</CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {circles.map((circle) => (
+            <Card key={circle.id}>
+              <CardHeader>
+                <div className="flex justify-between items-start gap-3">
+                  <div className="min-w-0">
+                    <CardTitle className="text-lg break-words">{circle.name}</CardTitle>
+                    <CardDescription className="break-words">{circle.description}</CardDescription>
+                  </div>
+                  <Badge variant={circle.is_private ? "secondary" : "default"}>{circle.is_private ? "Private" : "Public"}</Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="flex justify-between items-center text-sm">
                   <div className="flex items-center gap-1">
                     <Users className="w-4 h-4" />
                     {circle.members} members
@@ -215,95 +181,36 @@ export default function CircleManagement({ userRole, assignedSegments = [] }: Ci
                     <MessageSquare className="w-4 h-4" />
                     {circle.posts} posts
                   </div>
-                </div>
-                
-                <div>
-                  <p className="text-sm font-medium mb-1">Category: {circle.category}</p>
-                  <p className="text-sm text-muted-foreground">
-                    Moderators: {circle.moderators.join(', ')}
-                  </p>
-                </div>
-
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-2">
-                    <Switch
-                      checked={circle.isActive}
-                      onCheckedChange={() => toggleCircleStatus(circle.id)}
-                      disabled={!canEditAllCircles && !canModerateAssigned}
-                    />
-                    <span className="text-sm">{circle.isActive ? 'Active' : 'Inactive'}</span>
-                  </div>
-                  
-                  {(canEditAllCircles || (canModerateAssigned && assignedSegments.includes(circle.category))) && (
-                    <div className="flex gap-2">
-                      <Button size="sm" variant="outline">
-                        <Edit className="w-4 h-4" />
-                      </Button>
-                      <Button size="sm" variant="outline">
-                        <Settings className="w-4 h-4" />
-                      </Button>
-                    </div>
+                  {canEdit && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      aria-label={`Edit ${circle.name}`}
+                      onClick={() => setForm({ id: circle.id, name: circle.name, description: circle.description ?? "", isPrivate: !!circle.is_private })}
+                    >
+                      <Edit className="w-4 h-4" />
+                    </Button>
                   )}
                 </div>
-              </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        {stats.map(({ title, value, note, icon: Icon }) => (
+          <Card key={title}>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">{title}</CardTitle>
+              <Icon className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{value}</div>
+              <p className="text-xs text-muted-foreground">{note}</p>
             </CardContent>
           </Card>
         ))}
-      </div>
-
-      {/* Summary Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Circles</CardTitle>
-            <Shield className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{visibleCircles.length}</div>
-            <p className="text-xs text-muted-foreground">
-              {visibleCircles.filter(c => c.isActive).length} active
-            </p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Members</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {visibleCircles.reduce((sum, circle) => sum + circle.members, 0)}
-            </div>
-            <p className="text-xs text-muted-foreground">Across all circles</p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Posts</CardTitle>
-            <MessageSquare className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {visibleCircles.reduce((sum, circle) => sum + circle.posts, 0)}
-            </div>
-            <p className="text-xs text-muted-foreground">All circle content</p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg Members</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {Math.round(visibleCircles.reduce((sum, circle) => sum + circle.members, 0) / visibleCircles.length)}
-            </div>
-            <p className="text-xs text-muted-foreground">Per circle</p>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

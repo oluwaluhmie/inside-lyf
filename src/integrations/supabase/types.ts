@@ -299,6 +299,13 @@ export type Database = {
     }
     Functions: {
       admin_dashboard_report: { Args: { report_range?: string }; Returns: Json }
+      admin_set_user_role: {
+        Args: {
+          new_role: Database["public"]["Enums"]["user_role"]
+          target_user: string
+        }
+        Returns: undefined
+      }
       display_name_for: { Args: { user_uuid: string }; Returns: string }
       get_user_role: {
         Args: { user_uuid: string }
